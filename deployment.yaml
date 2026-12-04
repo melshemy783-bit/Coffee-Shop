@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brew-bliss
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: brew-bliss
+  template:
+    metadata:
+      labels:
+        app: brew-bliss
+    spec:
+      containers:
+        - name: brew-bliss
+          image: mariammosad19/brew-bliss:latest
+          ports:
+            - containerPort: 80
